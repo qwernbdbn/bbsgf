@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>不败神</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{background:#ffb6c1;height:100vh;overflow:hidden}
+.snow{position:fixed;color:#fff;font-size:12px;animation:fall 4s linear infinite;z-index:1;pointer-events:none}
+@keyframes fall{0%{top:-10px;opacity:0}10%{opacity:1}100%{top:100vh;opacity:0}}
+.glass{
+background:rgba(255,255,255,0.1) !important;
+-webkit-backdrop-filter:blur(40px) saturate(200%) !important;
+backdrop-filter:blur(40px) saturate(200%) !important;
+border:1px solid rgba(255,255,255,0.18) !important;
+box-shadow:0 12px 40px rgba(0,0,0,0.06) !important;
+}
+.page{position:fixed;width:100%;height:100%;display:flex;align-items:center;justify-content:center;z-index:10}
+.hide{display:none!important}
+.load-box{padding:40px 60px;border-radius:24px;text-align:center}
+.load-title{font-size:60px;color:#fff;font-weight:700;animation:bounce 1.2s infinite}
+@keyframes bounce{50%{transform:scale(1.15)}}
+.load-bar{width:220px;height:7px;background:rgba(255,255,255,.2);border-radius:99px;margin-top:30px;overflow:hidden}
+.load-progress{width:0;height:100%;background:#ff0040;animation:load 2s forwards}
+@keyframes load{100%{width:100%}}
+.kami-box{width:90%;max-width:380px;padding:45px 30px;border-radius:28px;text-align:center}
+.kami-title{font-size:45px;color:#fff;font-weight:700;margin-bottom:30px}
+.kami-input{width:100%;height:50px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;color:#fff;padding:0 18px;font-size:16px;margin-bottom:16px;outline:none}
+.kami-input::placeholder{color:rgba(255,255,255,.6)}
+.btn{width:100%;height:50px;border-radius:14px;font-size:16px;font-weight:600;border:none;margin-bottom:10px}
+.btn-verify{background:#ff0040;color:#fff}
+.btn-buy{background:rgba(255,0,64,.2);color:#ff0040;border:1px solid #ff0040}
+.success-box{padding:45px 55px;border-radius:24px;text-align:center}
+.success-title{font-size:45px;color:#fff;margin-bottom:20px}
+.success-desc{font-size:18px;color:rgba(255,255,255,.85);margin-bottom:30px}
+.btn-enter{background:#ff0040;color:#fff;padding:12px 35px;border-radius:14px;border:none}
+.nav-box{width:90%;max-width:400px;text-align:center}
+.nav-title{font-size:45px;color:#fff;margin-bottom:40px;opacity:0}
+.nav-btn{width:100%;height:55px;border-radius:18px;font-size:17px;font-weight:600;color:#fff;margin:10px 0;border:none;opacity:0;transform:translateX(100%);transition:all .5s ease}
+.profile-box{width:90%;max-width:380px;padding:30px 20px;border-radius:28px;text-align:center}
+.profile-avatar{width:80px;height:80px;border-radius:50%;background:#ff0040;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 15px}
+.profile-name{color:#fff;font-size:22px;font-weight:700;margin-bottom:8px}
+.profile-id{color:rgba(255,255,255,.7);font-size:14px;margin-bottom:25px}
+.profile-btn{width:100%;height:45px;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;border:none;margin:8px 0}
+.auth-box{width:90%;max-width:380px;padding:40px 30px;border-radius:28px;text-align:center}
+.auth-title{font-size:40px;color:#fff;margin-bottom:20px}
+.auth-tab{display:flex;gap:8px;margin-bottom:20px}
+.tab-btn{flex:1;height:40px;border-radius:10px;background:rgba(255,255,255,.1);color:#fff;border:none;font-size:16px}
+.tab-btn.active{background:#ff0040}
+.auth-input{width:100%;height:50px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;padding:0 18px;margin-bottom:12px;outline:none}
+.auth-input::placeholder{color:rgba(255,255,255,.6)}
+.btn-auth{width:100%;height:50px;background:#ff0040;color:#fff;border-radius:14px;border:none;font-size:16px;margin-top:10px}
+.btn-back{background:rgba(255,255,255,.1);color:#fff;margin-top:15px}
+.modal{position:fixed;width:100%;height:100%;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;z-index:9999}
+.modal-box{padding:35px 45px;border-radius:22px;text-align:center;min-width:280px}
+.modal-text{font-size:17px;color:#fff;margin-bottom:25px}
+.modal-btn{background:#ff0040;color:#fff;padding:10px 30px;border-radius:10px;border:none}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:20px;color:#fff;font-size:14px;z-index:9999;opacity:0;transition:opacity .3s ease}
+.toast.show{opacity:1}
+.music-toggle{position:fixed;bottom:100px;left:20px;width:42px;height:42px;border-radius:50%;color:#fff;font-size:18px;border:none;z-index:9999}
+.music-player{
+position:fixed;bottom:15px;left:15px;right:15px;height:78px;border-radius:22px;
+display:flex;align-items:center;padding:0 18px;z-index:9998;
+transition:transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+.music-player.hide{transform:translateX(-115%)}
+.cover{width:52px;height:52px;border-radius:50%;background:#ff0040;color:#fff;display:flex;align-items:center;justify-content:center}
+.info{margin-left:16px;color:#fff}
+.ctrl{margin-left:auto;display:flex;gap:22px;color:#fff;font-size:21px;cursor:pointer}
+</style>
+</head>
+<body>
+<script>
+setInterval(()=>{let s=document.createElement("div");s.className="snow";s.innerText="❄";s.style.left=Math.random()*100+"%";document.body.appendChild(s);setTimeout(()=>s.remove(),4000)},150)
+</script>
+
+<div id="p1" class="page"><div class="load-box glass"><div class="load-title">不败神</div><div class="load-bar"><div class="load-progress"></div></div></div></div>
+<div id="p2" class="page hide"><div class="kami-box glass"><div class="kami-title">不败神</div><input id="kami" class="kami-input" placeholder="请输入授权卡密"><button class="btn btn-verify" onclick="check()">立即验证</button><button class="btn btn-buy" onclick="tip('购买卡密请联系作者\n作者快手：qip112211')">购买卡密</button></div></div>
+<div id="p3" class="page hide"><div class="success-box glass"><div class="success-title">验证成功</div><div class="success-desc">欢迎进入系统</div><button class="btn-enter" onclick="goNav()">进入系统</button></div></div>
+<div id="p4" class="page hide"><div class="nav-box"><div class="nav-title" id="nt">不败神系统</div><button class="nav-btn glass" onclick="tip('开发中')">功能专区</button><button class="nav-btn glass" onclick="toUser()">个人中心</button><button class="nav-btn glass" onclick="tip('开发中')">设置中心</button><button class="nav-btn glass" onclick="show('p2')">返回首页</button></div></div>
+<div id="p5" class="page hide"><div class="auth-box glass"><div class="auth-title">个人中心</div><div class="auth-tab"><button class="tab-btn active" id="t1">登录</button><button class="tab-btn" id="t2">注册</button></div><input id="user" class="auth-input" placeholder="账号"><input id="pwd" class="auth-input" placeholder="密码" type="password"><button id="subBtn" class="btn-auth" onclick="auth()">立即登录</button><button class="btn-auth btn-back" onclick="show('p4')">返回系统</button></div></div>
+<div id="p6" class="page hide"><div class="profile-box glass"><div class="profile-avatar">神</div><div class="profile-name" id="profileName">不败用户</div><div class="profile-id" id="profileId">ID：加载中</div><button class="profile-btn glass" onclick="tip('资料编辑开发中')">编辑资料</button><button class="profile-btn glass" onclick="logout()">退出登录</button><button class="profile-btn glass" onclick="show('p4')">返回系统</button></div></div>
+
+<div id="md" class="modal hide"><div class="modal-box glass"><p id="mdText"></p><button class="modal-btn" onclick="closeMd()">确定</button></div></div>
+<div id="toast" class="toast glass">已为您自动登录</div>
+
+<button id="toggleBtn" class="music-toggle glass">◀</button>
+<div id="player" class="music-player glass"><div class="cover">♪</div><div class="info"><div>相思遥</div><div style="font-size:12px;opacity:.7">玉慧同学</div></div><div class="ctrl"><span>⏮</span><span id="play">▶</span><span>⏭</span></div></div>
+<audio id="bgm" loop src="https://music.163.com/song/media/outer/url?id=2078018104.mp3">
+
+<script>
+// 【极简无BUG 登录注册核心】
+let userData = null;
+let isLogin = true;
+
+// 页面切换
+function show(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hide"));
+  document.getElementById(id).classList.remove("hide");
+}
+
+// 底部提示
+function toastShow(msg){
+  let t = document.getElementById("toast");
+  t.innerText = msg;
+  t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2000);
+}
+
+// 初始化
+window.onload = ()=>{
+  setTimeout(()=>show("p2"),2100);
+  // 读取本地账号
+  let save = localStorage.getItem("bbs_user");
+  if(save) userData = JSON.parse(save);
+}
+
+// 卡密
+function check(){
+  let v = document.getElementById("kami").value.trim();
+  let list = ["bbs888vip","bs666888ok","vip999bbs","god666888","bsvip888666"];
+  list.includes(v) ? show("p3") : tip("卡密错误");
+}
+
+// 导航
+function goNav(){
+  show("p4");
+  let t=document.getElementById("nt");
+  let b=document.querySelectorAll(".nav-btn");
+  t.style.opacity=0;
+  b.forEach(i=>{i.style.opacity=0;i.style.transform="translateX(100%)"});
+  setTimeout(()=>t.style.opacity=1,100);
+  b.forEach((i,n)=>setTimeout(()=>{i.style.opacity=1;i.style.transform="translateX(0)"},300+n*160));
+}
+
+// 个人中心
+function toUser(){
+  if(userData){
+    showHome();
+    toastShow("已为您自动登录");
+  }else{
+    show("p5");
+  }
+}
+
+// 生成ID
+function createID(){
+  return "BS"+Date.now()+Math.floor(Math.random()*9999);
+}
+
+// 显示主页
+function showHome(){
+  document.getElementById("profileName").innerText = userData.user;
+  document.getElementById("profileId").innerText = "ID："+userData.id;
+  show("p6");
+}
+
+// 退出登录
+function logout(){
+  userData = null;
+  localStorage.removeItem("bbs_user");
+  tip("已退出登录");
+  show("p5");
+}
+
+// 切换登录注册
+document.getElementById("t1").onclick = ()=>{
+  isLogin = true;
+  document.getElementById("t1").classList.add("active");
+  document.getElementById("t2").classList.remove("active");
+  document.getElementById("subBtn").innerText = "立即登录";
+}
+document.getElementById("t2").onclick = ()=>{
+  isLogin = false;
+  document.getElementById("t2").classList.add("active");
+  document.getElementById("t1").classList.remove("active");
+  document.getElementById("subBtn").innerText = "立即注册";
+}
+
+// ✅ 注册登录 100%生效 无报错
+function auth(){
+  let user = document.getElementById("user").value.trim();
+  let pwd = document.getElementById("pwd").value.trim();
+
+  if(!user || !pwd){
+    tip("请填写账号和密码");
+    return;
+  }
+
+  // 注册
+  if(!isLogin){
+    userData = {user:user,pwd:pwd,id:createID()};
+    localStorage.setItem("bbs_user",JSON.stringify(userData));
+    tip("注册成功！已自动登录");
+    setTimeout(showHome,1200);
+    return;
+  }
+
+  // 登录
+  if(!userData){
+    tip("账号不存在，请先注册");
+    return;
+  }
+  if(userData.user==user && userData.pwd==pwd){
+    tip("登录成功");
+    setTimeout(showHome,1200);
+  }else{
+    tip("账号或密码错误");
+  }
+}
+
+// 弹窗
+function tip(text){
+  document.getElementById("mdText").innerText=text;
+  document.getElementById("md").classList.remove("hide");
+}
+function closeMd(){
+  document.getElementById("md").classList.add("hide");
+}
+
+// 播放器
+const bgm=document.getElementById("bgm");
+const playBtn=document.getElementById("play");
+const player=document.getElementById("player");
+const toggleBtn=document.getElementById("toggleBtn");
+bgm.volume=0.6; bgm.pause(); playBtn.innerText="▶";
+
+playBtn.onclick=()=>{
+  bgm.paused ? (bgm.play().catch(()=>{}), playBtn.innerText="⏸") : (bgm.pause(), playBtn.innerText="▶");
+}
+toggleBtn.onclick=()=>{
+  player.classList.toggle("hide");
+  toggleBtn.innerText=player.classList.contains("hide")?"▶":"◀";
+}
+</script>
+</body>
+</html>
